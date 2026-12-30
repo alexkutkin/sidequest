@@ -12,6 +12,15 @@ const llmsUrl = new URL(llmsPath, Astro.site).href;
     <Localized as="p" class="eyebrow" message="eyebrow" />
     <h1><Localized message="title" /><br /><Localized class="title-accent" message="titleAccent" /></h1>
     <Localized as="p" class="night-intro" message="intro" />
+    <details class="criteria">
+      <summary><Localized message="criteria" /></summary>
+      <ul class="stack">
+        <li><Localized message="portable" /></li>
+        <li><Localized message="method" /></li>
+        <li><Localized message="evidence" /></li>
+        <li><Localized message="control" /></li>
+      </ul>
+    </details>
   </div>
   <aside class="night-agent" id="agent-instructions">
     <Localized as="h2" message="agentTitle" />

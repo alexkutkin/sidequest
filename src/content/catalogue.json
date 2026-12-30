@@ -50,5 +50,137 @@
       "license": { "path": "LICENSE", "file": "untangle-codebase.LICENSE.txt" },
       "update": { "state": "current" }
     }
+  },
+  {
+    "id": "interrupted-work",
+    "order": 3,
+    "author": "Alex Kutkin",
+    "inspiration": { "author": "@markomarinovic", "url": "https://x.com/markomarinovic/status/2136861596882231364" },
+    "tags": ["analysis", "reliability"],
+    "content": {
+      "en": {
+        "title": "Interrupt a task halfway",
+        "description": "Trace what survives a crash between two writes and whether a retry can finish the job.",
+        "summary": "The agent walks through a multi-step operation on paper, including the moment a service accepts a request but the reply gets lost. It checks what survives a restart and who can tell whether the operation finished.",
+        "outcome": "A timeline of the most consequential gap, a local reproduction plan and a recovery proposal, or evidence that recovery already works. No code changes."
+      },
+      "ru": {
+        "title": "Прервать операцию на полпути",
+        "description": "Выяснить, что сохранится после сбоя между двумя записями и можно ли безопасно повторить операцию.",
+        "summary": "Агент мысленно прерывает операцию после каждого шага. Например, сервис уже принял запрос, а ответ потерялся. Агент проверяет, что останется после перезапуска и кто сможет понять, завершилась ли операция.",
+        "outcome": "Последовательность событий при самом серьёзном сбое, план воспроизведения и способ восстановления. Если система уже справляется, агент покажет как. Код останется без изменений."
+      }
+    },
+    "source": null
+  },
+  {
+    "id": "sources-of-truth",
+    "order": 4,
+    "author": "Alex Kutkin",
+    "inspiration": { "author": "@markomarinovic", "url": "https://x.com/markomarinovic/status/2136861596882231364" },
+    "tags": ["analysis", "architecture"],
+    "content": {
+      "en": {
+        "title": "Find conflicting sources of truth",
+        "description": "Follow one fact across the project and find out when different readers can disagree.",
+        "summary": "The agent works backwards from a decision such as whether an action is allowed. It traces each copy to its owner and checks whether a real update can leave readers with conflicting answers beyond the allowed delay.",
+        "outcome": "Confirmed disagreements first, then unverified risks and justified copies. For the strongest case, a proposed owner and a way to check consistency. No edits."
+      },
+      "ru": {
+        "title": "Найти противоречия в данных",
+        "description": "Проследить, как разные части проекта получают разные ответы на один вопрос.",
+        "summary": "Агент берёт конкретное решение, например проверку прав доступа. Находит, кто обновляет каждую копию данных и как долго она может отставать. Затем проверяет, могут ли ответы расходиться дольше допустимого.",
+        "outcome": "Сначала подтверждённые расхождения, затем гипотезы и оправданные копии. Для главного расхождения агент предложит, где хранить исходное значение и как проверять согласованность. Код не изменится."
+      }
+    },
+    "source": null
+  },
+  {
+    "id": "retries-and-races",
+    "order": 5,
+    "author": "Alex Kutkin",
+    "inspiration": { "author": "@markomarinovic", "url": "https://x.com/markomarinovic/status/2136861596882231364" },
+    "tags": ["analysis", "reliability"],
+    "content": {
+      "en": {
+        "title": "Run the same write twice",
+        "description": "Compare a retry after a lost reply with two callers writing at the same time.",
+        "summary": "The agent traces both execution orders, checks existing safeguards and looks for duplicate effects or lost updates. It distinguishes a retry from two intentional actions with identical input.",
+        "outcome": "A precise sequence for reproducing each risk, ranked by harm, and a proposed safeguard that still allows legitimate repeats. No live requests or edits."
+      },
+      "ru": {
+        "title": "Проверить повторы и гонки",
+        "description": "Сравнить повторную запись после потери ответа с двумя одновременными записями.",
+        "summary": "Агент разбирает оба порядка выполнения, проверяет существующую защиту и ищет дубликаты или потерянные обновления. Учитывает, что пользователь может намеренно выполнить два одинаковых действия.",
+        "outcome": "Для каждого риска агент покажет, в каком порядке воспроизвести события, и предложит защиту. Сначала самые опасные случаи. Без реальных запросов и правок."
+      }
+    },
+    "source": null
+  },
+  {
+    "id": "silent-failures",
+    "order": 6,
+    "author": "Alex Kutkin",
+    "inspiration": { "author": "@markomarinovic", "url": "https://x.com/markomarinovic/status/2136861596882231364" },
+    "tags": ["analysis", "reliability"],
+    "content": {
+      "en": {
+        "title": "Catch silent failures",
+        "description": "Check whether a success message can hide a failed operation and who would notice.",
+        "summary": "The agent compares what a user sees with an independent check of the result, such as reopening saved data in a new session. It traces error handling and checks which signals reach users or operators.",
+        "outcome": "A local reproduction plan, evidence of what the system reports and a way to detect the mismatch without flagging normal delays. No edits or real alerts."
+      },
+      "ru": {
+        "title": "Обнаружить незаметные сбои",
+        "description": "Проверить, может ли система сообщить об успехе, когда операция не удалась.",
+        "summary": "Агент независимо проверяет обещанный результат. Например, можно ли прочитать сохранённые данные в новой сессии? Затем выясняет, что при сбое увидит пользователь и узнает ли о нём команда.",
+        "outcome": "Способ воспроизвести сбой локально, разбор текущих сигналов и предложение, как отличить ошибку от обычной задержки. Без правок и реальных оповещений."
+      }
+    },
+    "source": null
+  },
+  {
+    "id": "agent-evals",
+    "order": 7,
+    "author": "Alex Kutkin",
+    "inspiration": { "author": "@theo", "url": "https://x.com/theo/status/2136193760891724100" },
+    "tags": ["agents", "analysis"],
+    "content": {
+      "en": {
+        "title": "Turn an agent mistake into an eval",
+        "description": "Use two examples of a recurring mistake to check whether better instructions help.",
+        "summary": "The agent reconstructs one decision from examples you provide or records in the project. It defines what counts as success and saves the second example to check whether the improvement carries over.",
+        "outcome": "A reusable task, a scoring rule and a proposed instruction change. Actual replay results are reported separately. Requires two independent examples. No file edits or private history searches."
+      },
+      "ru": {
+        "title": "Превратить ошибку агента в проверку",
+        "description": "На двух примерах одной ошибки проверить, помогут ли агенту новые инструкции.",
+        "summary": "Агент восстанавливает ситуацию по твоим примерам или материалам проекта и задаёт критерий успеха. Второй пример оставляет для проверки того, поможет ли правка в другом случае.",
+        "outcome": "Повторяемое задание, правило оценки и предлагаемая правка инструкции. Результаты реальных прогонов идут отдельно. Нужны два независимых примера. Агент не меняет файлы и не ищет личную историю сессий."
+      }
+    },
+    "source": null
+  },
+  {
+    "id": "runtime-performance",
+    "order": 8,
+    "author": "Alex Kutkin",
+    "inspiration": { "author": "@theo", "url": "https://x.com/theo/status/2136193758953976207" },
+    "tags": ["performance", "analysis"],
+    "content": {
+      "en": {
+        "title": "Find a speedup users can feel",
+        "description": "Measure a real wait and find out which work could disappear entirely.",
+        "summary": "The agent times a representative operation, estimates how much a bottleneck matters to the whole wait and tries an isolated experiment where possible. It checks whether the result stays correct and where the cost moves.",
+        "outcome": "Reproducible timings and a verdict on the gain, or a measurement plan if the operation cannot run locally. Estimates stay separate from measurements. No project changes."
+      },
+      "ru": {
+        "title": "Найти ускорение, заметное пользователю",
+        "description": "Измерить время ожидания и выяснить, какую работу можно полностью исключить.",
+        "summary": "Агент замеряет типичную операцию и оценивает, сколько времени сэкономит устранение узкого места. Если возможно, проводит локальный эксперимент, проверяет корректность результата и ищет побочные затраты.",
+        "outcome": "Воспроизводимые замеры и вывод о выигрыше. Если локальный запуск невозможен, агент даст план измерений. Оценки отделены от замеров. Проект останется без изменений."
+      }
+    },
+    "source": null
   }
 ]

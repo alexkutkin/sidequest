@@ -2,7 +2,7 @@
 
 A catalogue of self-contained prompts and skills for coding agents. Each task is plain text, with no installation or supporting files.
 
-Choose a prompt yourself or copy the catalogue's instruction into your agent. It reads `llms.txt`, suggests suitable tasks and waits for approval before running them one at a time.
+Choose a prompt yourself or copy the catalogue's instructions into your agent. It reads `llms.txt`, rates every task for the project and explains each rating. It runs all useful tasks first, then all neutral tasks, one at a time. It skips tasks that do not apply. Individual prompts may ask questions or change code.
 
 ## Development
 

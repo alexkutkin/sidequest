@@ -36,6 +36,9 @@ const stopped = source && source.update.state !== "current" ? source.update : nu
           <p data-content="outcome">{content.outcome}</p>
         </div>
       </section>
+      {prompt.inspiration && <p class="source-meta">
+        <Localized message="inspiredBy" /> <a href={prompt.inspiration.url} target="_blank" rel="noreferrer">{prompt.inspiration.author} ↗</a>
+      </p>}
       {source && <div class="source-meta stack">
         <p><Localized message="snapshot" /> <time datetime={source.savedAt} data-date>{source.savedAt}</time><span aria-hidden="true"> · </span><Localized message="revision" /> <a href={source.snapshotUrl} target="_blank" rel="noreferrer">{source.revision.slice(0, 7)}</a><span aria-hidden="true"> · </span><a href={source.license.rawPath}><Localized message="license" /></a></p>
         {stopped && <p class="source-status"><Localized message={stopped.state} /> <Localized message={stopped.reason} /> <Localized message="checked" /> <time datetime={stopped.checkedAt} data-date>{stopped.checkedAt}</time>.</p>}

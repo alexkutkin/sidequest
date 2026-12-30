@@ -40,7 +40,8 @@ export const promptMetadataSchema = z.object({
   id: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
   order: z.number().int().positive(),
   author: z.string().min(1),
-  tags: z.array(z.enum(["analysis", "stateMachines", "refactoring", "architecture"])).min(1),
+  inspiration: z.object({ author: z.string().min(1), url: z.url({ protocol: /^https$/ }) }).optional(),
+  tags: z.array(z.enum(["analysis", "stateMachines", "refactoring", "architecture", "reliability", "agents", "performance"])).min(1),
   content: z.record(z.enum(languages), localizedContent),
   source: sourceMetadataSchema.nullable(),
 });

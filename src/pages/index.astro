@@ -26,10 +26,9 @@ const serialized = JSON.stringify(clientData).replace(/</g, "\\u003c");
             <TagButton tag="all" />
             {tags.map(tag => <TagButton tag={tag} />)}
           </nav>
-          <span id="prompt-count" class="prompt-count">{promptCount(prompts.length, defaultLanguage)}</span>
+          <span id="prompt-count" class="prompt-count" role="status">{promptCount(prompts.length, defaultLanguage)}</span>
         </div>
         {prompts.map(prompt => <PromptCard prompt={prompt} />)}
-        <Localized as="p" class="night-list-bottom" message="note" />
       </section>
     </main>
     <footer class="site-footer cluster"><a href="https://alexkutkin.com/" target="_blank" rel="noreferrer">alexkutkin.com ↗</a></footer>

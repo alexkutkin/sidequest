@@ -15,6 +15,11 @@
 .night-hero h1 { font-size: clamp(2.75rem, 5.5vw, 4.625rem); font-weight: 620; letter-spacing: -0.2375rem; line-height: 1.04; overflow-wrap: anywhere; }
 .night-hero h1 > .title-accent { color: var(--accent); }
 .night-intro { max-width: 27.5rem; font-size: var(--text-body); line-height: 1.85; color: var(--body); margin-top: var(--space-lg); }
+.criteria { margin-top: var(--space-sm); max-width: 32rem; font-size: var(--text-body); line-height: 1.65; color: var(--body); }
+.criteria summary { color: var(--accent); cursor: pointer; width: fit-content; }
+.criteria summary:hover { text-decoration: underline; text-underline-offset: 0.25rem; }
+.criteria ul { margin: var(--space-sm) 0 0; padding-left: 1.125rem; }
+.criteria li::marker { color: var(--muted); }
 .night-agent { min-width: 0; }
 .night-agent h2 { font-size: 1rem; font-weight: 500; letter-spacing: -0.01875rem; }
 .night-agent > p { color: var(--muted); font-size: var(--text-small); line-height: 1.8; margin: 0.4375rem 0 var(--space-sm); }
@@ -57,7 +62,7 @@
 .prompt-actions { justify-content: flex-end; gap: 1.1875rem; padding-top: 1.125rem; margin-top: 1.1875rem; border-top: 1px solid var(--border); }
 .prompt-actions .primary-button { padding: 0.5625rem 0.8125rem; font-size: var(--text-small); }
 .prompt-actions .text-button { font-size: var(--text-small); color: var(--tag-text); }
-.night-list-bottom { padding: 1.375rem 0 1.5625rem; border-bottom: 1px solid var(--border); font: var(--text-small)/1.8 Consolas, monospace; color: var(--muted); }
+.night-list { padding-bottom: var(--space-lg); border-bottom: 1px solid var(--border); }
 .site-footer { justify-content: flex-end; color: var(--muted); font-size: var(--text-small); padding: 1.5625rem 0 2.8125rem; }
 .site-footer a { text-decoration: none; }
 .site-footer a:hover { text-decoration: underline; }

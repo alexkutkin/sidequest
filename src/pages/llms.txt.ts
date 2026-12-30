@@ -9,14 +9,25 @@ export const GET: APIRoute = async ({ site }) => {
     "",
     "> A small collection of self-contained English prompts and skills for useful work on a codebase.",
     "",
-    "Briefly inspect the user's project and the descriptions below. Propose up to three applicable tasks, recommend one and explain its scope, usefulness and expected result. Wait for the user to choose and approve before starting. If none fits, say so. After approval, read the selected prompts' full instructions and carry out their tasks one at a time, following each prompt's completion criteria.",
+    // Keep selection cheap by loading full instructions only on activation, as in
+    // https://agentskills.io/client-implementation/adding-skills-support and https://llmstxt.org/.
+    "When asked to run the catalogue, inspect the project instructions, entry points and relevant code. Use the descriptions below to rate every task for this project. Give one short reason per rating, citing a project detail.",
+    "",
+    "- Useful means you found a concrete need or risk and the task can help address it.",
+    "- Neutral means you found a specific scenario you can check, but the benefit is uncertain.",
+    "- Not applicable means there is no relevant scenario, a required input is missing, or the work is already covered. Skip it.",
+    "",
+    "Show the ranking in the user's language. Run every useful task in descending order of expected benefit, then every neutral task, one at a time. If none apply, explain why and stop.",
+    "",
+    "Read each linked prompt in full just before running it. Respect the user's scope, project rules and any questions the prompt requires. Keep analysis tasks read-only. If blocked, record why and continue with independent tasks. Finish with results, changes and any outstanding checks.",
     "",
     "## Prompts",
     "",
     ...prompts.map(prompt => {
       const { title, description, outcome } = prompt.content.en;
       const source = prompt.source;
-      const attribution = source ? ` Original: ${source.originalUrl}. Saved: ${source.savedAt}; revision: ${source.revision}.` : "";
+      const attribution = source ? ` Original: ${source.originalUrl}. Saved: ${source.savedAt}; revision: ${source.revision}.`
+        : prompt.inspiration ? ` Idea by ${prompt.inspiration.author} (${prompt.inspiration.url}).` : "";
       const status = source && source.update.state !== "current" ? ` ${en[source.update.state]} ${en[source.update.reason]} Checked: ${source.update.checkedAt}.` : "";
       return `- [${title}](${new URL(prompt.rawPath, site)}): ${prompt.author}. ${description} ${outcome}${attribution}${status}`;
     }),
