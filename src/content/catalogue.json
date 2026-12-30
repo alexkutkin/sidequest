@@ -54,8 +54,8 @@
   {
     "id": "interrupted-work",
     "order": 3,
-    "author": "Alex Kutkin",
-    "inspiration": { "author": "@markomarinovic", "url": "https://x.com/markomarinovic/status/2136861596882231364" },
+    "author": "@markomarinovic",
+    "adaptedFrom": { "url": "https://x.com/markomarinovic/status/2136861596882231364" },
     "tags": ["analysis", "reliability"],
     "content": {
       "en": {
@@ -76,8 +76,8 @@
   {
     "id": "sources-of-truth",
     "order": 4,
-    "author": "Alex Kutkin",
-    "inspiration": { "author": "@markomarinovic", "url": "https://x.com/markomarinovic/status/2136861596882231364" },
+    "author": "@markomarinovic",
+    "adaptedFrom": { "url": "https://x.com/markomarinovic/status/2136861596882231364" },
     "tags": ["analysis", "architecture"],
     "content": {
       "en": {
@@ -98,8 +98,8 @@
   {
     "id": "retries-and-races",
     "order": 5,
-    "author": "Alex Kutkin",
-    "inspiration": { "author": "@markomarinovic", "url": "https://x.com/markomarinovic/status/2136861596882231364" },
+    "author": "@markomarinovic",
+    "adaptedFrom": { "url": "https://x.com/markomarinovic/status/2136861596882231364" },
     "tags": ["analysis", "reliability"],
     "content": {
       "en": {
@@ -120,8 +120,8 @@
   {
     "id": "silent-failures",
     "order": 6,
-    "author": "Alex Kutkin",
-    "inspiration": { "author": "@markomarinovic", "url": "https://x.com/markomarinovic/status/2136861596882231364" },
+    "author": "@markomarinovic",
+    "adaptedFrom": { "url": "https://x.com/markomarinovic/status/2136861596882231364" },
     "tags": ["analysis", "reliability"],
     "content": {
       "en": {
@@ -142,8 +142,8 @@
   {
     "id": "agent-evals",
     "order": 7,
-    "author": "Alex Kutkin",
-    "inspiration": { "author": "@theo", "url": "https://x.com/theo/status/2136193760891724100" },
+    "author": "@theo",
+    "adaptedFrom": { "url": "https://x.com/theo/status/2136193760891724100" },
     "tags": ["agents", "analysis"],
     "content": {
       "en": {
@@ -164,8 +164,8 @@
   {
     "id": "runtime-performance",
     "order": 8,
-    "author": "Alex Kutkin",
-    "inspiration": { "author": "@theo", "url": "https://x.com/theo/status/2136193758953976207" },
+    "author": "@theo",
+    "adaptedFrom": { "url": "https://x.com/theo/status/2136193758953976207", "inspiredBy": "@tobi" },
     "tags": ["performance", "analysis"],
     "content": {
       "en": {

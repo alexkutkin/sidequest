@@ -27,11 +27,12 @@ export const GET: APIRoute = async ({ site }) => {
     "",
     ...prompts.map(prompt => {
       const { title, description, outcome } = prompt.content.en;
-      const source = prompt.source;
-      const attribution = source ? ` Original: ${source.originalUrl}. Saved: ${source.savedAt}; revision: ${source.revision}.`
-        : prompt.inspiration ? ` Idea by ${prompt.inspiration.author} (${prompt.inspiration.url}).` : "";
+      const { source, author, adaptedFrom } = prompt;
+      const credit = adaptedFrom ? `${en.adaptedFrom} ${author} (${adaptedFrom.url})` : author;
+      const inspiration = adaptedFrom?.inspiredBy ? ` ${en.inspiredBy} ${adaptedFrom.inspiredBy}.` : "";
+      const attribution = source ? ` Original: ${source.originalUrl}. Saved: ${source.savedAt}; revision: ${source.revision}.` : "";
       const status = source && source.update.state !== "current" ? ` ${en[source.update.state]} ${en[source.update.reason]} Checked: ${source.update.checkedAt}.` : "";
-      return `- [${title}](${new URL(prompt.rawPath, site)}): ${prompt.author}. ${description} ${outcome}${attribution}${status}`;
+      return `- [${title}](${new URL(prompt.rawPath, site)}): ${credit}.${inspiration} ${description} ${outcome}${attribution}${status}`;
     }),
     "",
     "## Optional",
