@@ -60,8 +60,9 @@ export function bindPromptCard(root: HTMLElement, prompt: ClientPrompt, copyText
       for (const { element, key } of content) element.textContent = prompt.content[language][key];
       renderLabels();
     },
-    setFilter(tag: Tag | "all"): void {
+    setFilter(tag: Tag | "all"): boolean {
       root.hidden = tag !== "all" && !prompt.tags.includes(tag);
+      return !root.hidden;
     },
   };
 }

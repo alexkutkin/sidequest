@@ -19,6 +19,7 @@ function savedLanguage(): Language {
 }
 
 let language = savedLanguage();
+let visibleCount = prompts.length;
 const translate = bindTranslations(document);
 const description = requireElement<HTMLMetaElement>(document, 'meta[name="description"]');
 const router = requireElement(document, "#agent-router");
@@ -69,7 +70,7 @@ function setLanguage(next: Language): void {
   for (const { button, value } of languageButtons) button.setAttribute("aria-pressed", String(value === language));
   router.textContent = agentInstructions(llmsUrl, language);
   router.lang = language;
-  count.textContent = promptCount(prompts.length, language);
+  count.textContent = promptCount(visibleCount, language);
   for (const card of cards) card.setLanguage(language);
 }
 
@@ -88,7 +89,11 @@ const tagButtons = Array.from(document.querySelectorAll<HTMLButtonElement>("butt
 function setFilter(tag: Tag | "all"): void {
   activeTag = tag;
   for (const { button, value } of tagButtons) button.setAttribute("aria-pressed", String(value === tag));
-  for (const card of cards) card.setFilter(tag);
+  visibleCount = 0;
+  for (const card of cards) {
+    if (card.setFilter(tag)) visibleCount++;
+  }
+  count.textContent = promptCount(visibleCount, language);
 }
 
 requireElement<HTMLButtonElement>(document, "button[data-copy-agent]").addEventListener("click", () => {
