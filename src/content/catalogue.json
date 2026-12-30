@@ -2,7 +2,8 @@
   {
     "id": "state-machines",
     "order": 1,
-    "author": "Alex Kutkin",
+    "author": "@steveruizok",
+    "adaptedFrom": { "url": "https://x.com/steveruizok/status/2116552016218710389" },
     "tags": ["analysis", "stateMachines"],
     "content": {
       "en": {
