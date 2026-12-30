@@ -8,6 +8,8 @@ export const GET: APIRoute = async ({ site }) => {
     "# Sidequest",
     "",
     "> A small collection of self-contained English prompts and skills for useful work on a codebase.",
+    ">",
+    `> ${en.criteria}? ${en.portable} ${en.method} ${en.evidence} ${en.control}`,
     "",
     // Keep selection cheap by loading full instructions only on activation, as in
     // https://agentskills.io/client-implementation/adding-skills-support and https://llmstxt.org/.
