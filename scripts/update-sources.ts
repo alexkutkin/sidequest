@@ -19,9 +19,13 @@ const updates: SavedPrompt[] = [];
 
 for (const { entry, source } of selected) {
   const result = await inspectSource(source, today, process.env.GITHUB_TOKEN);
-  if (result.state === "stopped") {
-    source.update = result.update;
-    console.log(`${entry.id}: ${result.update.state}; keeping saved text. ${result.detail}`);
+  if (result.state !== "eligible") {
+    if (result.state === "stopped") {
+      source.update = result.update;
+      console.error(`${entry.id}: ${result.update.state}. Keeping saved text. ${result.detail}`);
+    } else {
+      console.error(`${entry.id}: check failed. Keeping saved text and status. ${result.detail}`);
+    }
     process.exitCode = 1;
     continue;
   }
@@ -41,9 +45,11 @@ for (const { entry, source } of selected) {
   source.update = { state: "current" };
 }
 
-if (write) {
-  if (JSON.stringify(catalogue) !== originalCatalogue || updates.length) await saveCatalogue(catalogue, updates);
+if (write && (JSON.stringify(catalogue) !== originalCatalogue || updates.length)) {
+  await saveCatalogue(catalogue, updates);
   console.log("Review git diff, including EN/RU descriptions, before publishing.");
+} else if (write || process.exitCode) {
+  console.log("No files changed.");
 } else {
   console.log("No files changed. Run with --write to save eligible updates and source status.");
 }
