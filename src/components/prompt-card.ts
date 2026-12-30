@@ -1,12 +1,12 @@
 import type { ClientPrompt, Tag } from "../catalogue";
-import { dictionaries, type CopyKey, type Language } from "../i18n";
+import { dictionaries, type Language } from "../i18n";
 import { defaultLanguage } from "../i18n/languages";
+import type { CopyText } from "../browser/clipboard";
 import { requireElement } from "../browser/dom";
 import { bindDisclosure } from "./disclosure";
 
 type ReadingLevel = "collapsed" | "summary" | "full";
 type ContentKey = keyof ClientPrompt["content"][Language];
-type CopyText = (text: string, message: CopyKey) => Promise<void>;
 
 export function bindPromptCard(root: HTMLElement, prompt: ClientPrompt, copyText: CopyText) {
   const expand = requireElement<HTMLButtonElement>(root, "button[data-expand]");
@@ -51,7 +51,7 @@ export function bindPromptCard(root: HTMLElement, prompt: ClientPrompt, copyText
   full.addEventListener("click", () => {
     if (level !== "collapsed") setLevel(level === "full" ? "summary" : "full");
   });
-  copyPrompt.addEventListener("click", () => { void copyText(text.textContent ?? "", "promptCopied"); });
+  copyPrompt.addEventListener("click", () => { void copyText(text.textContent ?? "", "promptCopied", text.lang); });
   copyLink.addEventListener("click", () => { void copyText(rawUrl, "linkCopied"); });
 
   return {

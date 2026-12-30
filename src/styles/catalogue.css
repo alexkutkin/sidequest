@@ -68,6 +68,11 @@
 .site-footer a:hover { text-decoration: underline; }
 #toast { position: fixed; left: 50%; bottom: var(--space-lg); transform: translate(-50%, 0.5rem); padding: var(--space-sm) 1.1875rem; border-radius: 0.25rem; background: var(--accent); color: var(--accent-ink); font-size: var(--text-ui); pointer-events: none; opacity: 0; z-index: 30; max-width: calc(100vw - 1.5rem); text-align: center; box-shadow: 0 0.3125rem 1.25rem #0002; transition: opacity .15s, transform .15s; }
 #toast.visible { opacity: 1; transform: translate(-50%, 0); }
+#manual-copy { width: min(34rem, 92vw); border: 1px solid var(--border-strong); border-radius: 0.25rem; padding: 1.25rem; background: var(--surface); color: var(--text); font-size: var(--text-body); line-height: 1.6; }
+#manual-copy::backdrop { background: #0009; }
+#manual-copy form { --stack-space: var(--space-sm); }
+#manual-copy textarea { display: block; width: 100%; field-sizing: content; max-height: 45dvh; padding: var(--space-sm); border: 1px solid var(--border); background: var(--well); color: var(--text); font: var(--text-body)/1.6 Consolas, monospace; resize: vertical; }
+#manual-copy textarea:focus { outline: 2px solid var(--accent); }
 @media (max-width: 65.625rem) {
   .night-hero { grid-template-columns: minmax(0, 1fr) 18.75rem; gap: 1.875rem; }
   .night-hero h1 { font-size: 3.5rem; letter-spacing: -0.175rem; }

@@ -1,7 +1,8 @@
 import type { ClientPrompt, Tag } from "../catalogue";
 import { bindPromptCard } from "../components/prompt-card";
-import { agentInstructions, dictionaries, promptCount, type CopyKey, type Language } from "../i18n";
+import { agentInstructions, dictionaries, promptCount, type Language } from "../i18n";
 import { defaultLanguage, isLanguage } from "../i18n/languages";
+import { bindClipboard } from "./clipboard";
 import { requireElement } from "./dom";
 import { bindTranslations } from "./localization";
 
@@ -27,24 +28,7 @@ const llmsPath = router.dataset.llmsPath;
 if (!llmsPath) throw new Error("Agent instructions are missing data-llms-path");
 const llmsUrl = new URL(llmsPath, location.origin).href;
 const count = requireElement(document, "#prompt-count");
-const toastElement = requireElement(document, "#toast");
-let toastTimeout: ReturnType<typeof setTimeout> | undefined;
-
-function toast(message: string): void {
-  clearTimeout(toastTimeout);
-  toastElement.textContent = message;
-  toastElement.classList.add("visible");
-  toastTimeout = setTimeout(() => toastElement.classList.remove("visible"), 2200);
-}
-
-async function copyText(text: string, message: CopyKey): Promise<void> {
-  try {
-    await navigator.clipboard.writeText(text);
-    toast(dictionaries[language][message]);
-  } catch {
-    toast(dictionaries[language].clipboardFailed);
-  }
-}
+const copyText = bindClipboard(() => language);
 
 const cards = prompts.map(prompt => bindPromptCard(
   requireElement(document, `[data-prompt-id="${prompt.id}"]`), prompt, copyText,
